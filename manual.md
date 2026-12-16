@@ -1,71 +1,77 @@
 # Benutzerhandbuch – Zahlen-Geheimcode
 
-## 1. Beschreibung
-Zahlen-Geheimcode ist ein Java-Konsolenspiel, bei dem der Spieler
-einen zufällig generierten vierstelligen Geheimcode erraten muss.
+## 1. Programm starten
 
-## 2. Spiel starten
-1. Öffne das Projekt JavaProjekt in IntelliJ IDEA.
-2. Öffne die Datei Main.java im Ordner src.
-3. Klicke auf den grünen Play-Button neben der main-Methode.
-4. Das Spiel startet in der Konsole.
+1. Öffne das Projekt in IntelliJ IDEA.
+2. Öffne `src/Main.java`.
+3. Starte die `main`-Methode mit dem grünen Play- oder Debug-Button.
 
-## 3. Spielregeln
-- Der Computer erstellt einen zufälligen vierstelligen Geheimcode.
-- Der Code besteht aus den Ziffern 1 bis 9.
-- Jede Ziffer darf nur einmal vorkommen.
-- Der Spieler hat insgesamt 10 Versuche.
-- Ziel ist es, den vollständigen Geheimcode zu erraten.
+Alternativ im Projektverzeichnis:
 
-## 4. Spielablauf
-1. Nach dem Start erscheint eine Begrüßung mit den Spielregeln.
-2. Gib nach der Eingabeaufforderung vier verschiedene Ziffern von 1 bis 9
-   ein und bestätige mit Enter, zum Beispiel `1234`.
-3. Das Programm überprüft die Eingabe und gibt Hinweise zu den Ziffern aus.
-4. Jeder gültige Tipp verbraucht einen Versuch. Es gibt höchstens zehn
-   gültige Versuche pro Runde.
-5. Das Spiel endet, wenn der Code erraten wurde oder alle zehn Versuche
-   aufgebraucht sind.
+```text
+javac src\Main.java
+java -cp src Main
+```
 
-## 5. Hinweise und Farben
-- Lila: Die Ziffer ist richtig und befindet sich an der richtigen Position.
-- Orange: Die Ziffer kommt im Geheimcode vor, steht aber an der falschen Position.
-- Nach jedem gültigen Tipp wird angezeigt, wie viele Versuche noch übrig sind.
+## 2. Schwierigkeitsstufe wählen
 
-## 6. Ungültige Eingaben
-Folgende Eingaben sind nicht erlaubt:
-- Buchstaben oder Sonderzeichen
-- Weniger oder mehr als vier Ziffern
-- Die Ziffer 0
-- Doppelte Ziffern
+- `1` – leicht: 4 Ziffern | 5 Versuche
+- `2` – mittel: 6 Ziffern | 7 Versuche
+- `3` – schwer: 8 Ziffern | 9 Versuche
 
-Bei einer ungültigen Eingabe erscheint eine Fehlermeldung.
-Der Spieler verliert dadurch keinen Versuch.
+Bei einer ungültigen Auswahl wird die Auswahl erneut abgefragt.
 
-## 7. Spielende
-- Wenn der Geheimcode richtig erraten wurde, erscheint eine Glückwunschnachricht.
-- Wenn alle 10 Versuche aufgebraucht wurden, wird der Geheimcode angezeigt.
-- Anschließend fragt das Programm, ob du noch einmal spielen möchtest.
-  Antworte mit `j` oder `ja`, um eine neue Runde zu starten.
+## 3. Tipps eingeben
 
-## 8. Programm beenden
-Antworte nach einer Runde mit `n` oder `nein`, um das Programm zu beenden.
-Andere Antworten werden zurückgewiesen, bis eine der vier gültigen Antworten
-`j`, `ja`, `n` oder `nein` eingegeben wurde. Auch mit Strg+D (Linux/macOS)
-bzw. Strg+Z und Enter (Windows) kann die Konsoleneingabe beendet werden.
+Gib genau die geforderte Anzahl Ziffern ein. Nur `0` bis `9` sind erlaubt.
+Mehrfach vorkommende Ziffern und führende Nullen sind möglich.
+Keine Ziffer darf in einem Tipp mehr als zweimal vorkommen.
+Bei mehr als zwei gleichen Ziffern erscheint:
+`Ungültige Eingabe! Jede Ziffer darf maximal zweimal vorkommen. Bitte versuche es erneut.`
 
-## 9. Debugging in IntelliJ IDEA
-1. Öffne `src/Main.java` und setze links neben der Zeile `int attempts = 0;`
-   in `playGame` einen Breakpoint (roter Punkt im Rand).
-2. Starte das Programm mit **Debug** statt **Run**.
-3. Der Debugger hält nach dem Erzeugen des Geheimcodes am Breakpoint an.
-   Im Fenster **Variables** kannst du zum Beispiel `secretCode` und `attempts`
-   untersuchen.
-4. Mit **F8** gehst du zur nächsten Zeile; mit **F9** läuft das Programm bis
-   zum nächsten Breakpoint weiter.
-5. Mache während der Debugger angehalten ist einen Screenshot, auf dem der
-   Breakpoint, der angehaltene Quellcode und das Debugger-Fenster sichtbar sind.
-   Unter Windows öffnet **Win+Umschalt+S** das Ausschneidewerkzeug.
+Nicht erlaubt sind:
 
-Zum normalen Spielen kannst du das Programm jederzeit mit **Run** starten;
-der Breakpoint ist nur für den Debug-Lauf erforderlich.
+- Buchstaben und Sonderzeichen
+- Leerzeichen
+- leere Eingaben
+- eine falsche Anzahl Ziffern
+
+Ungültige Tipps werden abgewiesen und kosten keinen Versuch.
+
+## 4. Farbauswertung
+
+- Lila: Richtige Ziffer an der richtigen Stelle.
+- Orange: Richtige Ziffer an der falschen Stelle.
+- Standardfarbe: Ziffer ist nicht im Code enthalten oder wurde bereits
+  entsprechend ihrer Häufigkeit berücksichtigt.
+
+Jede Ziffer wird bei der Farbauswertung nur so oft markiert, wie sie tatsächlich
+im Geheimcode enthalten ist.
+
+Nach einem gültigen Tipp werden der aktuelle Versuch, die verbleibenden
+Versuche und eine kompakte nummerierte Versuchshistorie angezeigt.
+
+## 5. Runde abbrechen
+
+Gib in der Tippzeile `X` oder `x` ein. Die Runde wird abgebrochen, ohne einen
+Versuch zu verbrauchen. Anschließend wird gefragt:
+`Möchtest du noch eine Runde spielen? (J/N)`.
+
+## 6. Spielende und neue Runde
+
+Bei einem richtigen Code erscheint eine Glückwunschnachricht und der Code wird
+angezeigt. Auch der letzte Versuch kann zum Sieg führen.
+
+Ohne richtigen Code wird nach Aufbrauchen aller Versuche eine Niederlage
+angezeigt und der richtige Code wird gezeigt.
+
+Mit `J` oder `j` beginnt eine neue Runde mit neuer Stufenwahl und zurückgesetztem
+Spielstand. Mit `N` oder `n` wird das Spiel beendet.
+
+## 7. Debugging in IntelliJ IDEA
+
+1. Setze einen Breakpoint neben `int currentAttempt = 0;` in `playGame`.
+2. Starte das Programm mit **Debug**.
+3. Untersuche im Fenster **Variables** zum Beispiel `secretCode` und
+   `currentAttempt`.
+4. Mit **F8** gehst du zur nächsten Zeile, mit **F9** läuft das Programm weiter.

@@ -1,54 +1,61 @@
-Erster Prompt 15.10.2026:
+# Prompt Diary – Zahlen-Geheimcode
 
-The project should use structured programming in Java including records or simple classes. No abstractions, inheritance, Collections or other higher level Java features may be used.
+## Prompt 1 – Erstellung des Spiels
 
-Bitte schreibe mr wuf Deutsch. Zudem beinhaltet die Angabe folgendes was ich für die Abgabe benötige: readme.md describing your project and mentioning the author features.md with various numbered features (e.g. 1. list of available quizzes)
-agents.md file with basic instructions.
-Das ist meien Spielidee:
+**Datum:** 01.12.2026
 
-Der Computer erstellt einen zufälligen vierstelligen Geheimcode. Der Spieler muss versuchen, diesen Code zu erraten.
+**Prompt:**
 
-Beim Start erscheint eine Begrüßung und eine kurze Erklärung der Spielregeln.
+Erstelle mir ein einfaches Zahlenspiel in Java, bei dem sich der Computer einen vierstelligen Geheimcode ausdenkt und der Spieler diesen erraten muss. Das Spiel soll über die Konsole funktionieren. Verwende einfache Programmierkonzepte, damit ich den Code auch selbst verstehen kann.
 
-Der Computer erstellt einen zufälligen vierstelligen Geheimcode. Die Zahlen dürfen nur von 1 bis 9 gehen und jede Ziffer darf im Code nur einmal vorkommen.
+**Umsetzung und Ergebnis:**
 
-Der Spieler kann über die Konsole einen vierstelligen Code eingeben.
+GitHub Copilot hat die Grundstruktur des Spiels erstellt. Der Geheimcode wird zufällig generiert und der Spieler kann über die Konsole verschiedene Tipps eingeben.
 
-Nach jeder Eingabe überprüft das Programm, wie viele Ziffern richtig sind und an der richtigen Position stehen.
+## Prompt 2 – Farbliche Hinweise und Spielregeln
 
-Zusätzlich zeigt das Programm, wie viele Ziffern zwar richtig sind, aber an der falschen Position stehen.
+**Datum:** 06.12.2026
 
-Der Spieler hat insgesamt 10 Versuche.
+**Prompt:**
 
-Nach jedem Versuch wird angezeigt, wie viele Versuche noch übrig sind.
+Ich möchte, dass die Zahlen unterschiedlich eingefärbt werden, je nachdem, ob sie richtig sind oder an der falschen Position stehen. Außerdem soll am Anfang erklärt werden, wie das Spiel funktioniert und was die Farben bedeuten.
 
-Wenn der Spieler den vollständigen Geheimcode errät, erscheint eine Glückwunsch-Nachricht.
+**Umsetzung und Ergebnis:**
 
-Wenn alle 10 Versuche aufgebraucht sind, verliert der Spieler und der richtige Geheimcode wird angezeigt.
+Die farblichen Rückmeldungen wurden ergänzt. Zusätzlich wurde eine Spielerklärung eingebaut, damit der Spieler die Regeln und die Bedeutung der Farben versteht.
 
-Prompt 2 15.10.2026:
+## Prompt 3 – Verschiedene Schwierigkeitsstufen
 
-Ungültige Eingaben (z. B. Buchstaben, doppelte Ziffern, die Ziffer 0 oder eine falsche Anzahl an Ziffern) werden abgefangen. Eine ungültige Eingabe soll keinen Versuch kosten.
+**Datum:** 10.12.2026
 
-Am Ende kann der Spieler entscheiden, ob er noch einmal spielen oder das Programm beenden möchte.
+**Prompt:**
 
-Prompt 3 15.10.2026:
+Ich möchte drei verschiedene Schwierigkeitsstufen einbauen. Bei der ersten Stufe soll der Code vier Stellen, bei der zweiten sechs Stellen und bei der dritten acht Stellen haben. Die Ziffern sollen von 0 bis 9 gehen und auch mehrfach vorkommen können. Außerdem soll man nach jeder Spielrunde entscheiden können, ob man weiterspielen möchte. Zeige auch die bisherigen Versuche und die verbleibende Versuchsanzahl an.
 
-Ich möchte auch, dass  gesagt wird, welche Zahl an welcher Stelle schon passt bzw. dass die Zahl die auf der Richtigen stelle ist, dann lila ist und die Zahl die zwar im Code vorkommt aber noch nicht auf der richtigen stelle ist orange ist. Und wenn man den Code Komlett richtig hat, dann soll es komplet in lila geschrieben sein. Bitte ergänze dese Änderung in den Dateien also auch im Readme, damit das erklärt wird. Und allgemein in allen Dateien in der das ergänzt werden muss. 
+**Umsetzung und Ergebnis:**
 
-Prompt 4 18.11.2026:
+Es wurden drei Schwierigkeitsstufen, eine Versuchshistorie und eine Neustartfunktion eingebaut. Ungültige Eingaben werden abgefangen und kosten keinen Versuch. Außerdem kann eine laufende Spielrunde mit X abgebrochen werden.
 
-Hey ich muss jetzt mein Projekt debuggen und einen debugging dcreenshot erstellen.
-Die Abgabe verlangt kompilierbaren Anwendungscode, ein `manual.md` zur Bedienung,
-mindestens ein in `features.md` abgehaktes und implementiertes Feature, ein
-erweitertes Prompt-Tagebuch und einen Screenshot, der den angehaltenen
-Breakpoint im eigenen Projektcode zeigt.
+## Prompt 4 – Verbesserung des Farbsystems
 
-Umsetzung und Ergebnis:
-- Das bestehende Konsolenspiel und seine implementierten Funktionen wurden
-  beibehalten; die vorhandenen Features sind in `features.md` abgehakt.
-- `manual.md` beschreibt jetzt zusätzlich, wie man in IntelliJ einen Breakpoint
-  setzt, das Programm im Debug-Modus startet und den Debugger bedient.
-- Für den Screenshot soll der Debugger in `src/Main.java` bei `int attempts = 0;`
-  in `playGame` angehalten werden. Der Screenshot muss die Codezeile mit dem
-  Breakpoint und das Debugger-Fenster zeigen.
+**Datum:** 14.12.2026
+
+**Prompt:**
+
+Das Farbsystem ist momentan etwas kompliziert, besonders wenn eine Ziffer mehrmals im Geheimcode vorkommt. Ich möchte das Spiel deshalb ähnlich wie Wordle gestalten. Richtige Ziffern an der richtigen Position sollen lila und richtige Ziffern an der falschen Position orange angezeigt werden. Achte darauf, dass mehrfach vorkommende Ziffern richtig ausgewertet werden.
+
+**Umsetzung und Ergebnis:**
+
+Das Farbsystem wurde vereinfacht. Zuerst werden die richtigen Positionen überprüft und anschließend die übrigen Treffer ausgewertet. Dadurch wird verhindert, dass eine Ziffer häufiger farbig markiert wird, als sie tatsächlich im Geheimcode vorkommt.
+
+## Prompt 5 – Anpassung des Schwierigkeitsgrades
+
+**Datum:** 15.12.2026
+
+**Prompt:**
+
+Mir ist beim Spielen aufgefallen, dass man den Geheimcode relativ schnell herausfinden kann, wenn man immer dieselbe Ziffer eingibt. Deshalb möchte ich, dass jede Ziffer sowohl im Geheimcode als auch bei der Eingabe maximal zweimal vorkommen darf. Reduziere außerdem die Versuchsanzahl bei den drei Schwierigkeitsstufen auf 5, 7 und 9 Versuche. Überprüfe das gesamte Spiel auf Fehler und aktualisiere die Dokumentation.
+
+**Umsetzung und Ergebnis:**
+
+Die Anzahl der erlaubten Ziffernwiederholungen wurde begrenzt und die Versuchsanzahlen wurden angepasst. Dadurch muss der Spieler strategischer vorgehen. Die Spielerklärung und die Dokumentationsdateien wurden ebenfalls aktualisiert.

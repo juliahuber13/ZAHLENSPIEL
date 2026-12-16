@@ -1,12 +1,43 @@
-# Geheimcode-Spiel
+# Zahlen-Geheimcode
 
 ## Projektbeschreibung
 
-Dieses Java-Konsolenspiel erstellt einen zufälligen vierstelligen Geheimcode. Der Code enthält nur Ziffern von 1 bis 9 und keine Ziffer kommt mehrmals vor. Der Spieler versucht, den Code innerhalb von zehn gültigen Versuchen zu erraten.
+Zahlen-Geheimcode ist ein einfaches Java-Konsolenspiel. Der Computer erzeugt
+einen zufälligen Geheimcode aus den Ziffern 0 bis 9. Jede Ziffer darf höchstens
+zweimal vorkommen und die Ziffer 0 darf an erster Stelle stehen.
 
-Nach jedem gültigen Tipp zeigt das Spiel für jede Stelle einzeln an, ob die Ziffer passt, zwar im Geheimcode vorkommt, aber an der falschen Stelle steht, oder nicht im Code vorkommt. Eine passende Ziffer wird lila angezeigt, eine vorkommende Ziffer an der falschen Stelle orange. Zusätzlich zeigt das Spiel die jeweiligen Trefferzahlen und die verbleibenden Versuche an. Wenn der Code erraten wurde, erscheint der vollständige Code lila. Ungültige Eingaben werden erklärt und kosten keinen Versuch. Nach einer Runde kann der Spieler eine neue Runde starten oder das Programm beenden.
+Der Spieler wählt zu Beginn jeder Runde eine Schwierigkeitsstufe:
 
-Die Farben werden über ANSI-Farbcodes ausgegeben. Für die farbige Darstellung muss das verwendete Terminal ANSI-Farben unterstützen; die Textmeldungen nennen die Positionen und Treffer auch unabhängig von der Farbe.
+| Stufe | Stellen | Maximale Versuche |
+|---|---:|---:|
+| 1 - Leicht | 4 | 5 |
+| 2 - Mittel | 6 | 7 |
+| 3 - Schwer | 8 | 9 |
+
+## Farbsystem
+
+- **Lila:** Richtige Ziffer an der richtigen Stelle.
+- **Orange:** Richtige Ziffer an der falschen Stelle.
+- **Standardfarbe:** Ziffer kommt nicht im Geheimcode vor oder wurde bereits
+  entsprechend ihrer tatsächlichen Häufigkeit berücksichtigt.
+
+Ziffern können höchstens zweimal im Geheimcode vorkommen. Die Auswertung prüft zuerst
+alle richtigen Positionen und danach mögliche Treffer an falschen Positionen.
+Jede Ziffer des Geheimcodes wird höchstens einmal berücksichtigt.
+
+## Eingaben
+
+Ein Tipp muss genau so viele Ziffern enthalten, wie die gewählte
+Schwierigkeitsstufe vorgibt. Es sind nur Ziffern von 0 bis 9 erlaubt. Keine
+Buchstaben, Leerzeichen, Sonderzeichen oder leere Eingaben. Ungültige Eingaben
+zählen nicht als Versuch.
+
+Mit `X` oder `x` kann eine laufende Runde ohne Versuchsabzug abgebrochen
+werden. Anschließend erscheint wieder die Frage nach einer weiteren Runde.
+
+Nach Gewinn oder Niederlage fragt das Programm:
+`Möchtest du noch eine Runde spielen? (J/N)`. Mit `J` oder `j` beginnt eine neue
+Runde, mit `N` oder `n` wird das Programm beendet.
 
 ## Autor
 
@@ -14,7 +45,8 @@ Berna Ibili
 
 ## Starten
 
-Das Projekt benötigt ein installiertes Java Development Kit. Die Datei `src/Main.java` kann in einer Java-IDE gestartet werden. Alternativ lassen sich die folgenden Befehle im Projektverzeichnis ausführen:
+Das Projekt benötigt ein Java Development Kit. In der IDE kann `src/Main.java`
+über die main-Methode gestartet werden. Alternativ:
 
 ```text
 javac src\Main.java
