@@ -41,7 +41,7 @@ Runde, mit `N` oder `n` wird das Programm beendet.
 
 ## Autor
 
-Berna Ibili
+Julia Huber
 
 ## Starten
 
